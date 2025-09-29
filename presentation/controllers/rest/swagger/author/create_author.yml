@@ -1,0 +1,61 @@
+tags: [Authors]
+summary: Create a new author
+description: Create a new author in the system
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - first_name
+        - last_name
+      properties:
+        first_name:
+          type: string
+          minLength: 2
+          maxLength: 50
+          example: "John"
+        last_name:
+          type: string
+          minLength: 2
+          maxLength: 50
+          example: "Doe"
+        biography:
+          type: string
+          minLength: 2
+          maxLength: 500
+          example: "Famous author of many books"
+        author_photo_url:
+          type: string
+          format: uri
+          example: "https://example.com/photo.jpg"
+        date_of_birth:
+          type: string
+          format: date-time
+          example: "1980-05-15T00:00:00Z"
+        country:
+          type: string
+          minLength: 2
+          maxLength: 50
+          example: "United States"
+responses:
+  201:
+    description: Author created successfully
+    schema:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        message:
+          type: string
+          example: "Author created successfully"
+  400:
+    description: Validation error
+    schema:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Invalid input data"
